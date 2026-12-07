@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 385" role="img" aria-labelledby="title desc">
+<title id="title">Source records to Wazuh Indexer</title><desc id="desc">Windows and Linux agents send TCP 1514 to the manager. HQ forwards firewall logs to the rsyslog receiver. Filebeat ships manager alerts to the Indexer. Dashboard access is restricted to management.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#29756e"/></marker></defs>
+<style>text{font:17px Arial,sans-serif;fill:#18373d}.head{font-size:26px;font-weight:bold}.small{font-size:14px}.box{fill:white;stroke:#68938e;stroke-width:1.5}.flow{fill:none;stroke:#29756e;stroke-width:2;marker-end:url(#end)}</style>
+<rect width="1000" height="385" fill="#f6f8f5"/><text x="27" y="42" class="head">Evidence collection across trust boundaries</text>
+<g class="box"><rect x="28" y="78" width="208" height="54"/><rect x="28" y="169" width="208" height="54"/><rect x="28" y="260" width="208" height="54"/><rect x="337" y="260" width="145" height="54"/><rect x="520" y="136" width="157" height="78"/><rect x="782" y="136" width="185" height="78"/></g>
+<text x="41" y="101">Windows · LAN</text><text x="41" y="121" class="small">Security + Sysmon · 002</text>
+<text x="41" y="192">Ubuntu · DMZ</text><text x="41" y="212" class="small">SSH, FIM, EVE · 001</text>
+<text x="41" y="292">HQ pfSense filterlog</text><text x="351" y="292">rsyslog file</text>
+<text x="535" y="168">Wazuh manager</text><text x="535" y="192" class="small">alerts.json</text>
+<text x="800" y="168">Wazuh Indexer</text><text x="800" y="192" class="small">Dashboard · MGMT</text>
+<path class="flow" d="M237 104H443V151H518"/><path class="flow" d="M237 196H518"/><path class="flow" d="M237 286H335"/><path class="flow" d="M484 286H594V217"/><path class="flow" d="M679 175H780"/>
+<text x="266" y="94" class="small">TCP 1514</text><text x="266" y="187" class="small">TCP 1514</text><text x="255" y="276" class="small">UDP 514</text><text x="699" y="164" class="small">Filebeat</text>
+<text x="28" y="356" class="small">Correlate source identity and UTC time with the manager alert ID, rule and indexed document.</text></svg>
