@@ -1,0 +1,20 @@
+ID,status,source,destination,observed,observed_utc,evidence_path,limitations
+T01,PASS,Windows MGMT host and SIEM,WAZUH-SIEM,All four services active and login page HTTP 200,2026-12-06T18:13:39Z,evidence/siem-live.md,Authenticated login and event indexing require separate tests
+T02,PASS,Windows MGMT and UBUNTU-DMZ,192.168.57.20:443,MGMT login page HTTP 200 and DMZ TCP timeout matched em2 block tracker 1000000103,2026-12-07T03:48:06Z,evidence/telemetry-validation.md,Verified sources are Windows MGMT and DMZ
+T03,PASS,UBUNTU-DMZ,WAZUH-SIEM,Manager listed ubuntu-dmz 001 Active and endpoint connected to TCP 1514,2026-12-07T03:38:23Z,evidence/dmz-auth-indexed.md,Timestamp refers to endpoint probe
+T04,PASS,Windows MGMT,UBUNTU-DMZ,Accepted public key from 192.168.57.1 port 62702 PID 1836,2026-12-07T03:38:47Z,evidence/dmz-auth-indexed.md,One authorized sign-in
+T05,PASS,UBUNTU-DMZ,Wazuh Indexer,Rule 554 and indexed added event matched the path and digest,2026-12-07T03:48:07.454Z,evidence/telemetry-validation.md,File creation only
+T06,PASS,Windows agent,Wazuh manager,ID 002 Active with TCP1514 peer 10.10.10.20,2026-12-07T09:53:50Z,evidence/windows-telemetry.md,Event indexing tested separately
+T07,PASS,WINDOWS-CLIENT,Wazuh Indexer,4624 type 2 matched manager rule 60118 and indexed document,2026-12-07T10:54:23.464Z,evidence/windows-events.md,Successful local interactive logon only
+T08,PASS,Windows agent 002,Wazuh Indexer,4625 record 20004 matched UTC and type 2 status/substatus across all three stages,2026-12-07T09:44:29.0626518Z,evidence/windows-events.md,Separate local marker 20238 has no verified indexed match
+T10,PASS,LAN-CLIENT,UBUNTU-DMZ via HQ,SID 1000001 and matching tuple in bounded capture,2026-12-06T17:22:56Z,evidence/dmz-sensor.md,LAN path only; passive sensor; no Wazuh ingestion evidence
+T11,PASS,HQ-PFSENSE via UBUNTU-DMZ,Wazuh Indexer,Rule 86601 and indexed document matched SID 1000001 and flow 1037765790769608,2026-12-07T03:51:48.424Z,evidence/telemetry-validation.md,HQ to DMZ path
+T12,PASS,HQ-PFSENSE,WAZUH-SIEM rsyslog,Same em2 block from port 43712 to 443 at both peers,2026-12-07T03:48:06Z,evidence/telemetry-validation.md,Receiver acceptance; index match tracked separately
+T13,PASS,UBUNTU-DMZ,Wazuh Indexer,Indexed document matched agent 001 and rule 5715 for the selected login,2026-12-07T03:38:50.306Z,evidence/dmz-auth-indexed.md,Timestamp is the indexed event field
+T14,PASS,EXTERNAL-CLIENT,HQ WAN TCP 22,Blocked before the DMZ sensor; no matching alert at readback,2026-12-07T05:40:09Z,incident-reports/IR-02-dmz-web-event.md,EVE search alone cannot prove packet absence
+T15,PASS,Synthetic local files,Python analyzer,Malformed input warned; next row processed,2026-12-06T16:15:43Z,evidence/parser-verification.md,Offline parser validation only
+T16,PASS,Synthetic local files,Python analyzer,Offset timestamps normalized to UTC,2026-12-06T16:15:43Z,evidence/parser-verification.md,Offline parser validation only
+T17,PASS,Windows workstation and independent DMZ/HQ context,Analyst case report,IR-01 records high evidence confidence and unconfirmed actor with no containment,2026-12-07T11:28:56Z,incident-reports/IR-01-authentication-anomaly.md,No cross-host causation inferred
+T18,PASS,EXTERNAL-CLIENT,DMZ WAF and Wazuh Indexer,"Port 46218 yielded CRS 911100 and 949110, HTTP 403 and indexed SID 1000001",2026-12-07T05:46:56Z,incident-reports/IR-02-dmz-web-event.md,Sensor signature uses TLS hostname; Apache sees method
+T19,PASS,Redacted Linux observation and labelled synthetic failures,Advisory report,Operator recorded review and withheld blocking pending corroboration,2026-12-07T09:23:38Z,ai-assisted-analysis/analysis-limitations.md,Cause of synthetic burst unconfirmed
+T20,PASS,Tracked project files and labelled synthetic inputs,Demo outputs,9 events and 3 warnings; 23 unit tests; 29 files scanned and all demo links resolved,2026-12-07T08:44:08Z,demo/8-minute-storyboard.md,Documentation and replay acceptance; code coverage unmeasured
