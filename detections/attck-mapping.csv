@@ -1,0 +1,5 @@
+tactic,technique,evidence,confidence,interpretation,mitigation
+Credential Access,T1110 Brute Force,ssh-account-retries.md,Low for malicious intent,Threshold evaluated on labeled synthetic failures,Correlate account changes and subsequent successes before containment
+Initial Access,T1078 Valid Accounts,../evidence/dmz-auth-indexed.md,High for authentication only,An approved key worked from management; identity abuse is a hypothesis,Restrict administrative sources and review key ownership
+Execution,T1059.003 Windows Command Shell,../evidence/windows-events.md,High for authorized marker execution,An observed shell may be routine administration,Correlate command line with operator change window
+Impact,T1486 Data Encrypted for Impact,../evidence/telemetry-validation.md,Concept only,A single benign FIM creation cannot establish encryption,Protect backups and review file change scope
