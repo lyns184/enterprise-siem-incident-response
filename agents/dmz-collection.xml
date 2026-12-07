@@ -1,0 +1,9 @@
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+  <syscheck>
+    <directories realtime="yes" check_all="yes">/opt/lab-fim</directories>
+  </syscheck>
+</ossec_config>

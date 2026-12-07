@@ -1,0 +1,7 @@
+<group name="local,portfolio_firewall,">
+ <rule id="100412" level="3">
+  <program_name>^filterlog$</program_name>
+  <match>,block,in,</match>
+  <description>HQ firewall logged an inbound deny</description>
+ </rule>
+</group>

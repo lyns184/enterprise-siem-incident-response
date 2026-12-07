@@ -1,0 +1,6 @@
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/pfsense/hq.log</location>
+  </localfile>
+</ossec_config>

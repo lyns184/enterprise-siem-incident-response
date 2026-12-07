@@ -1,0 +1,7 @@
+<!-- Excerpts of the channel configuration. Merge with the agent's existing root and retain its Security query. -->
+<ossec_config>
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+</ossec_config>
